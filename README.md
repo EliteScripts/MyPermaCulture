@@ -137,3 +137,7 @@ autres réglages en tête de `demo.rs`).
 
 Photos et modèles de nature : [Poly Haven](https://polyhaven.com), CC0 (liste dans `assets/nature/ORIGINE.md`).
 Police : Barlow Condensed, sous licence SIL OFL (`assets/polices/OFL.txt`).
+
+## Licence
+
+Code sous licence [MIT](LICENSE). Les images, modèles et polices gardent leur propre licence, indiquée ci-dessus.
