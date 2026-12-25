@@ -1,4 +1,4 @@
-# Cercles & Carrés
+# MyPermaCulture
 
 **Un jeu pour apprendre la permaculture en faisant renaître un carré de terre épuisée.**
 Écrit en Rust avec Bevy 0.20, en 3D, en français.
@@ -28,8 +28,8 @@ Il faut [Rust](https://rustup.rs) (édition 2024) et, sous Linux, les
 [bibliothèques demandées par Bevy](https://github.com/bevyengine/bevy/blob/main/docs/linux_dependencies.md).
 
 ```sh
-git clone https://github.com/EliteScripts/cercles-et-carres
-cd cercles-et-carres
+git clone https://github.com/EliteScripts/MyPermaCulture
+cd MyPermaCulture
 cargo run
 ```
 
@@ -46,7 +46,8 @@ le menu propose « Image : rapide ». Le jeu n'a été essayé que sous Linux, e
 
 Une partie commencée sur l'ancien petit terrain (44 cases) est agrandie à l'ouverture, ouvrages compris.
 
-La partie est écrite chaque matin et en quittant, dans `~/.local/share/cercles-et-carres/partie.json`.
+La partie est écrite chaque matin et en quittant, dans `~/.local/share/mypermaculture/partie.json`.
+Une partie commencée sous l'ancien nom du jeu, « Cercles & Carrés », y est recopiée au premier lancement.
 En commencer une autre garde l'ancienne sous `partie-precedente.json`.
 
 ## Principe

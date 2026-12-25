@@ -234,7 +234,7 @@ fn menu(p: &mut Enfants, jeu: &Jeu, vue: &Vue, s: &Style) {
     }
     let n = Node { width: px(486), padding: UiRect::left(px(64)), justify_content: JustifyContent::Center, ..a(px(0), px(0), px(0), auto, colonne(6.0)) };
     p.spawn((n, Pickable::IGNORE)).with_children(|p| {
-        p.spawn((s.t("Cercles\n& Carrés", 84.0, PAPIER), bevy::text::LineHeight::RelativeToFont(0.92)));
+        p.spawn((s.t("MyPerma\nCulture", 84.0, PAPIER), bevy::text::LineHeight::RelativeToFont(0.92)));
         p.spawn((s.t("Un carré de terre épuisé, une année, tes deux bottes. Fais-y revenir la vie.", 21.0, DOUX), Node { max_width: px(380), margin: UiRect::vertical(px(12)), ..default() }));
         let peut = vue.reprise || vue.vivante;
         if peut {

@@ -107,7 +107,7 @@ pub struct Terre {
 }
 impl MaterialExtension for Terre {
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/terre.wesl".into()
+        "embedded://mypermaculture/nuanceurs/terre.wesl".into()
     }
 }
 
@@ -124,7 +124,7 @@ pub struct Ouvre {
 }
 impl MaterialExtension for Ouvre {
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/ouvre.wesl".into()
+        "embedded://mypermaculture/nuanceurs/ouvre.wesl".into()
     }
 }
 
@@ -138,16 +138,16 @@ pub struct Vegetal {
 }
 impl MaterialExtension for Vegetal {
     fn vertex_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/vegetal.wesl".into()
+        "embedded://mypermaculture/nuanceurs/vegetal.wesl".into()
     }
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/vegetal.wesl".into()
+        "embedded://mypermaculture/nuanceurs/vegetal.wesl".into()
     }
     fn prepass_vertex_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/vegetal_fond.wesl".into()
+        "embedded://mypermaculture/nuanceurs/vegetal_fond.wesl".into()
     }
     fn prepass_fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/vegetal_fond.wesl".into()
+        "embedded://mypermaculture/nuanceurs/vegetal_fond.wesl".into()
     }
     fn specialize(_: &MaterialExtensionPipeline, d: &mut RenderPipelineDescriptor, _: &MeshVertexBufferLayoutRef, _: MaterialExtensionKey<Self>) -> Result<(), SpecializedMeshPipelineError> {
         // Le shader choisit lui-même les échantillons couverts.
@@ -176,10 +176,10 @@ pub struct Herbe {
 }
 impl MaterialExtension for Herbe {
     fn vertex_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/herbe.wesl".into()
+        "embedded://mypermaculture/nuanceurs/herbe.wesl".into()
     }
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/herbe.wesl".into()
+        "embedded://mypermaculture/nuanceurs/herbe.wesl".into()
     }
     fn enable_prepass() -> bool {
         false
@@ -200,7 +200,7 @@ pub struct Eau {
 }
 impl MaterialExtension for Eau {
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/eau.wesl".into()
+        "embedded://mypermaculture/nuanceurs/eau.wesl".into()
     }
     fn enable_shadows() -> bool {
         false
@@ -225,7 +225,7 @@ pub struct Voute {
 }
 impl Material for Voute {
     fn fragment_shader() -> ShaderRef {
-        "embedded://cercles_et_carres/nuanceurs/voute.wesl".into()
+        "embedded://mypermaculture/nuanceurs/voute.wesl".into()
     }
     fn alpha_mode(&self) -> AlphaMode {
         AlphaMode::Blend

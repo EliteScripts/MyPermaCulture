@@ -1,4 +1,4 @@
-//! La partie en cours, dans `~/.local/share/cercles-et-carres/partie.json`.
+//! La partie en cours, dans `~/.local/share/mypermaculture/partie.json`.
 
 use crate::{simulation::Jeu, terrain::N};
 use serde::{Deserialize, Serialize};
@@ -26,7 +26,29 @@ fn dossier() -> Option<PathBuf> {
         return None;
     }
     let base = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute());
-    base.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share"))).map(|b| b.join("cercles-et-carres"))
+    base.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share"))).map(|b| b.join("mypermaculture"))
+}
+
+/// Le jeu s'appelait « Cercles & Carrés » : au premier lancement, la partie d'alors est recopiée.
+pub fn adopter() {
+    if let Some(d) = dossier()
+        && let Err(e) = adopter_de(&d.with_file_name("cercles-et-carres"), &d)
+    {
+        eprintln!("ancienne partie non reprise : {e}");
+    }
+}
+
+/// L'original reste en place. Un dossier déjà créé n'est jamais touché.
+fn adopter_de(ancien: &Path, d: &Path) -> io::Result<()> {
+    if d.exists() || !ancien.join("partie.json").is_file() {
+        return Ok(());
+    }
+    // Le dossier n'apparaît qu'une fois complet : une copie coupée sera refaite.
+    let neuf = d.with_extension("neuf");
+    fs::create_dir_all(&neuf)?;
+    fs::copy(ancien.join("partie.json"), neuf.join("partie.json"))?;
+    fs::File::open(neuf.join("partie.json"))?.sync_all()?;
+    fs::rename(neuf, d)
 }
 
 pub fn existe() -> bool {
@@ -96,6 +118,23 @@ mod tests {
         }
         assert_eq!(fs::read_dir(&d).unwrap().count(), 1, "aucun fichier temporaire oublié");
         fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn la_partie_de_l_ancien_nom_est_reprise_une_fois() {
+        let racine = std::env::temp_dir().join(format!("adopter-test-{}", std::process::id()));
+        let (ancien, neuf) = (racine.join("ancien"), racine.join("nouveau"));
+        adopter_de(&ancien, &neuf).unwrap();
+        assert!(!neuf.exists(), "rien à reprendre");
+        fs::create_dir_all(&ancien).unwrap();
+        fs::write(ancien.join("partie.json"), "une").unwrap();
+        adopter_de(&ancien, &neuf).unwrap();
+        fs::write(ancien.join("partie.json"), "deux").unwrap();
+        adopter_de(&ancien, &neuf).unwrap();
+        assert_eq!(fs::read_to_string(neuf.join("partie.json")).unwrap(), "une");
+        assert_eq!(fs::read_to_string(ancien.join("partie.json")).unwrap(), "deux");
+        assert_eq!(fs::read_dir(&racine).unwrap().count(), 2, "aucun dossier temporaire oublié");
+        fs::remove_dir_all(racine).unwrap();
     }
 
     #[test]

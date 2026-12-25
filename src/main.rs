@@ -1,4 +1,4 @@
-//! Cercles & Carrés : apprendre la permaculture en soignant un carré de terre.
+//! MyPermaCulture : apprendre la permaculture en soignant un carré de terre.
 //! La ressource rare est le temps de marche, qui dessine les cercles.
 
 // Les systèmes Bevy reçoivent leurs dépendances en paramètres.
@@ -171,10 +171,11 @@ pub struct Marche {
 const CADENCE: PresentMode = if cfg!(feature = "demo") { PresentMode::AutoNoVsync } else { PresentMode::AutoVsync };
 
 fn main() -> AppExit {
+    sauvegarde::adopter();
     let graine = tirage();
     let mut app = App::new();
     app.add_plugins(DefaultPlugins.set(WindowPlugin {
-        primary_window: Some(Window { title: "Cercles & Carrés".into(), resolution: (1440, 810).into(), present_mode: CADENCE, ..default() }),
+        primary_window: Some(Window { title: "MyPermaCulture".into(), resolution: (1440, 810).into(), present_mode: CADENCE, ..default() }),
         ..default()
     }).set(AssetPlugin { file_path: matiere::dossier().to_string_lossy().into_owned(), ..default() }));
     app.add_plugins(matiere::Matieres)
